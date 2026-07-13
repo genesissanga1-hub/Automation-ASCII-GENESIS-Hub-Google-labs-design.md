@@ -288,6 +288,23 @@ npx @google/design.md export --format dtcg DESIGN.md > tokens.json
 | `tailwind` | JSON | Alias for `json-tailwind` |
 | `dtcg` | JSON | W3C Design Tokens Format Module |
 
+### `apikey`
+
+Generate a universal API key that binds a client to a chosen service endpoint and connection tag.
+
+```bash
+npx @google/design.md apikey --endpoint https://api.example.com --connection mobile
+npx @google/design.md apikey --endpoints https://alpha.example.com,https://beta.example.com --connection backend
+npx @google/design.md apikey --format text
+```
+
+| Option | Type | Default | Description |
+|:-------|:-----|:--------|:------------|
+| `--endpoint` | `string` | optional | Primary endpoint URL or alias to assign to the generated key |
+| `--endpoints` | `string` | optional | Comma-separated candidate endpoints to select from |
+| `--connection` | `string` | optional | Connection tag used for route metadata in the key |
+| `--format` | `json`  `text` | `json` | Output format |
+
 ### `spec`
 
 Output the DESIGN.md format specification (useful for injecting spec context into agent prompts).
